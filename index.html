@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Journal</title>
+<link rel="manifest" href="manifest.json"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Journal"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<meta name="theme-color" content="#000000"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<style>
+:root{
+  --bg0:#f2f2f7;--bg1:#fff;--bg2:#f2f2f7;--bg3:#e5e5ea;
+  --txt1:#000;--txt2:#3c3c43;--txt3:#8e8e93;--txt4:#c7c7cc;
+  --accent:#007aff;--accent-soft:rgba(0,122,255,.1);
+  --danger:#ff3b30;--success:#34c759;--warn:#ff9500;
+  --border:rgba(60,60,67,.12);--border2:rgba(60,60,67,.2);
+  --shadow:0 2px 16px rgba(0,0,0,.08);
+  --r:14px;--rs:12px;--rx:10px;
+  --nav-h:60px;--top-h:52px;
+}
+[data-theme="dark"]{
+  --bg0:#000;--bg1:#1c1c1e;--bg2:#2c2c2e;--bg3:#3a3a3c;
+  --txt1:#fff;--txt2:#ebebf5;--txt3:#aeaeb2;--txt4:#636366;
+  --accent:#0a84ff;--accent-soft:rgba(10,132,255,.15);
+  --border:rgba(255,255,255,.1);--border2:rgba(255,255,255,.18);
+  --shadow:0 2px 20px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg0);display:flex;align-items:center;justify-content:center;transition:background .3s}
+.shell{width:100%;max-width:430px;height:100%;background:var(--bg1);display:flex;flex-direction:column;overflow:hidden;position:relative;transition:background .3s}
+@media(min-width:500px){.shell{border-radius:40px;box-shadow:var(--shadow);border:.5px solid var(--border);height:88vh;max-height:820px}}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg1);transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .3s;will-change:transform}
+.screen.hidden-right{transform:translateX(100%);pointer-events:none}
+.screen.hidden-left{transform:translateX(-30%);opacity:.4;pointer-events:none}
+.screen.visible{transform:translateX(0);opacity:1}
+.topbar{height:var(--top-h);min-height:var(--top-h);display:flex;align-items:center;padding:0 14px;border-bottom:.5px solid var(--border);background:var(--bg1);gap:8px;z-index:10;flex-shrink:0;transition:background .3s}
+.top-back{width:36px;height:36px;border-radius:50%;border:none;background:var(--bg2);color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.top-back:active{background:var(--bg3)}
+.top-title{flex:1;font-size:17px;font-weight:700;color:var(--txt1);letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-action{width:36px;height:36px;border-radius:50%;border:none;background:var(--bg2);color:var(--txt2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+.top-action:active{background:var(--bg3)}
+.top-action.accent{background:var(--accent);color:#fff}
+.top-action.accent:active{opacity:.8}
+.tog{width:44px;height:26px;border-radius:99px;border:none;background:var(--accent);cursor:pointer;position:relative;flex-shrink:0;transition:background .3s}
+.tog-k{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .22s ease;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+[data-theme="dark"] .tog-k{transform:translateX(18px)}
+.home-top{height:var(--top-h);min-height:var(--top-h);display:flex;align-items:center;padding:0 16px;gap:8px;flex-shrink:0;border-bottom:.5px solid var(--border);background:var(--bg1);transition:background .3s}
+.home-title{flex:1;font-size:22px;font-weight:800;color:var(--txt1);letter-spacing:-.04em}
+.bottom-nav{height:var(--nav-h);min-height:var(--nav-h);display:flex;border-top:.5px solid var(--border);background:var(--bg1);flex-shrink:0;transition:background .3s;padding-bottom:4px}
+.bn-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;background:transparent;cursor:pointer;color:var(--txt4);font-size:10px;font-family:inherit;font-weight:500;transition:color .15s}
+.bn-btn i{font-size:23px}
+.bn-btn.on{color:var(--accent)}
+.fab{position:absolute;bottom:calc(var(--nav-h) + 14px);right:18px;width:52px;height:52px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,122,255,.4);z-index:20;transition:transform .15s}
+.fab:active{transform:scale(.91)}
+.pill{display:inline-flex;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600}
+.srch-wrap{padding:8px 16px 6px;flex-shrink:0}
+.srch{display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:var(--rx);padding:9px 12px;transition:background .3s}
+.srch i{font-size:15px;color:var(--txt4);flex-shrink:0}
+.srch input{border:none;outline:none;background:transparent;font-size:15px;color:var(--txt1);font-family:inherit;width:100%}
+.srch input::placeholder{color:var(--txt4)}
+.chips-wrap{padding:0 16px 8px;flex-shrink:0;overflow-x:auto;white-space:nowrap}
+.chips-wrap::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--border2);background:transparent;font-size:12.5px;font-weight:500;color:var(--txt3);cursor:pointer;font-family:inherit;margin-right:6px;transition:all .15s;white-space:nowrap}
+.chip.on{border-color:transparent;font-weight:600}
+.chip-dot{width:7px;height:7px;border-radius:50%}
+.notes-scroll{flex:1;overflow-y:auto;padding:0 16px 80px}
+.notes-scroll::-webkit-scrollbar{display:none}
+.ncard{background:var(--bg1);border:.5px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:background .12s,transform .1s}
+.ncard:active{background:var(--bg2);transform:scale(.98)}
+.nc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px;gap:8px}
+.nc-title{font-size:15px;font-weight:700;color:var(--txt1);letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.nc-snip{font-size:13px;color:var(--txt3);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.5;margin-bottom:6px}
+.nc-date{font-size:11.5px;color:var(--txt4)}
+.no-notes{text-align:center;padding:40px 20px;color:var(--txt4);font-size:14px}
+.cal-wrap{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.cal-wrap::-webkit-scrollbar{display:none}
+.cal-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 8px;flex-shrink:0}
+.cal-month{font-size:18px;font-weight:700;color:var(--txt1);letter-spacing:-.02em}
+.cal-nav{width:34px;height:34px;border-radius:50%;border:none;background:var(--bg2);color:var(--txt2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s}
+.cal-nav:active{background:var(--bg3)}
+.cal-days-row{display:grid;grid-template-columns:repeat(7,1fr);padding:0 12px;flex-shrink:0}
+.cal-day-lbl{text-align:center;font-size:12px;font-weight:600;color:var(--txt4);padding:4px 0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);padding:0 12px;gap:2px;flex-shrink:0}
+.cal-cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;position:relative;transition:background .12s}
+.cal-cell:active{background:var(--bg3)}
+.cal-cell.other-month .cal-num{color:var(--txt4)}
+.cal-cell.today .cal-num{color:var(--accent);font-weight:700}
+.cal-cell.selected{background:var(--accent)}
+.cal-cell.selected .cal-num{color:#fff;font-weight:700}
+.cal-cell.has-notes::after{content:'';position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.cal-cell.selected.has-notes::after{background:#fff}
+.cal-num{font-size:15px;font-weight:500;color:var(--txt1)}
+.cal-notes-section{flex:1;padding:14px 16px 8px;border-top:.5px solid var(--border);margin-top:8px}
+.cal-notes-title{font-size:13px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.cal-note-item{background:var(--bg2);border-radius:var(--rs);padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:background .12s}
+.cal-note-item:active{background:var(--bg3)}
+.cal-ni-title{font-size:14px;font-weight:600;color:var(--txt1);margin-bottom:3px}
+.cal-ni-snip{font-size:12.5px;color:var(--txt3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-empty{text-align:center;padding:24px 0;color:var(--txt4);font-size:13px}
+.dash-scroll{flex:1;overflow-y:auto;padding:16px 16px 32px}
+.dash-scroll::-webkit-scrollbar{display:none}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.scard{background:var(--bg2);border-radius:var(--r);padding:14px 12px;text-align:center;transition:background .3s}
+.s-ico{font-size:22px;margin-bottom:6px}
+.s-val{font-size:26px;font-weight:800;color:var(--txt1);letter-spacing:-.04em}
+.s-lab{font-size:11px;color:var(--txt3);margin-top:2px;font-weight:500}
+.sh{font-size:12px;font-weight:700;color:var(--txt4);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.cbox{background:var(--bg2);border-radius:var(--r);padding:16px;margin-bottom:16px;transition:background .3s}
+.bars{display:flex;align-items:flex-end;gap:5px;height:76px}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--bg3);transition:background .3s}
+.bar.has{background:var(--accent)}
+.blbl{font-size:10px;color:var(--txt4);font-weight:500}
+.tcard{background:var(--bg2);border-radius:var(--r);padding:14px 16px;transition:background .3s}
+.trow{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.trow:last-child{margin-bottom:0}
+.trdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.trlbl{font-size:13px;color:var(--txt2);width:64px;flex-shrink:0;font-weight:500}
+.trk{flex:1;background:var(--bg3);border-radius:99px;height:5px;overflow:hidden}
+.trf{height:100%;border-radius:99px;transition:width .4s ease}
+.trct{font-size:12px;color:var(--txt4);width:18px;text-align:right;font-weight:500}
+.detail-scroll{flex:1;overflow-y:auto;padding:20px 20px 32px}
+.detail-scroll::-webkit-scrollbar{display:none}
+.d-title{font-size:24px;font-weight:800;color:var(--txt1);letter-spacing:-.04em;line-height:1.25;margin-bottom:10px}
+.d-meta{display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.d-date{font-size:12.5px;color:var(--txt3)}
+.d-body{font-size:16px;color:var(--txt2);line-height:1.85;white-space:pre-wrap}
+.ed-scroll{flex:1;overflow-y:auto;padding:16px 20px 32px;display:flex;flex-direction:column}
+.ed-scroll::-webkit-scrollbar{display:none}
+.ed-title-in{font-size:22px;font-weight:800;color:var(--txt1);border:none;outline:none;background:transparent;width:100%;font-family:inherit;letter-spacing:-.04em;margin-bottom:12px;padding:0}
+.ed-title-in::placeholder{color:var(--txt4)}
+.tpicker{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:14px;border-bottom:.5px solid var(--border)}
+.tpbtn{padding:6px 14px;border-radius:99px;border:1.5px solid var(--border2);background:transparent;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500;color:var(--txt3);transition:all .15s}
+.tpbtn.on{border-color:transparent}
+.ed-body-in{flex:1;min-height:220px;font-size:16px;color:var(--txt2);border:none;outline:none;background:transparent;width:100%;resize:none;line-height:1.85;font-family:inherit;padding:0}
+.ed-body-in::placeholder{color:var(--txt4)}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HOME -->
+  <div class="screen visible" id="s-home">
+    <div class="home-top">
+      <span class="home-title" id="home-title">Notes</span>
+      <button class="tog" onclick="toggleTheme()"><div class="tog-k"></div></button>
+    </div>
+
+    <!-- NOTES TAB -->
+    <div id="tab-notes" style="display:flex;flex-direction:column;flex:1;overflow:hidden;position:relative">
+      <div class="srch-wrap">
+        <div class="srch"><i class="ti ti-search"></i><input id="srch" placeholder="Search notes…" oninput="renderNotes()"/></div>
+      </div>
+      <div class="chips-wrap" id="chips"></div>
+      <div class="notes-scroll" id="notes-list"></div>
+      <div class="fab" onclick="openEditor(null)"><i class="ti ti-plus"></i></div>
+    </div>
+
+    <!-- CALENDAR TAB -->
+    <div id="tab-cal" style="display:none;flex:1;overflow:hidden;flex-direction:column">
+      <div class="cal-wrap">
+        <div class="cal-header">
+          <button class="cal-nav" onclick="calPrev()"><i class="ti ti-chevron-left"></i></button>
+          <span class="cal-month" id="cal-month-label"></span>
+          <button class="cal-nav" onclick="calNext()"><i class="ti ti-chevron-right"></i></button>
+        </div>
+        <div class="cal-days-row" id="cal-days-row"></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-notes-section">
+          <div class="cal-notes-title" id="cal-notes-title">Select a day</div>
+          <div id="cal-notes-list"><div class="cal-empty">Tap a date above</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD TAB -->
+    <div id="tab-dash" style="display:none;flex:1;overflow:hidden">
+      <div class="dash-scroll" id="dash-inner"></div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="bn-btn on" id="bn-notes" onclick="setTab('notes')"><i class="ti ti-notebook"></i>Notes</button>
+      <button class="bn-btn" id="bn-cal" onclick="setTab('cal')"><i class="ti ti-calendar"></i>Calendar</button>
+      <button class="bn-btn" id="bn-dash" onclick="setTab('dash')"><i class="ti ti-chart-bar"></i>Progress</button>
+      <button class="bn-btn" onclick="openEditor(null)"><i class="ti ti-plus"></i>New</button>
+    </div>
+  </div>
+
+  <!-- DETAIL -->
+  <div class="screen hidden-right" id="s-detail">
+    <div class="topbar">
+      <button class="top-back" onclick="goBack('s-home')"><i class="ti ti-chevron-left" style="font-size:18px"></i></button>
+      <span class="top-title" id="dtop-title"></span>
+      <button class="top-action" onclick="editCurrentNote()"><i class="ti ti-edit" style="font-size:16px"></i></button>
+      <button class="top-action" onclick="deleteCurrentNote()" style="color:var(--danger)"><i class="ti ti-trash" style="font-size:16px"></i></button>
+    </div>
+    <div class="detail-scroll" id="detail-inner"></div>
+  </div>
+
+  <!-- EDITOR -->
+  <div class="screen hidden-right" id="s-editor">
+    <div class="topbar">
+      <button class="top-back" onclick="cancelEditor()"><i class="ti ti-chevron-left" style="font-size:18px"></i></button>
+      <span class="top-title" id="etop-title">New Note</span>
+      <button class="top-action accent" onclick="saveNote()"><i class="ti ti-check" style="font-size:16px"></i></button>
+    </div>
+    <div class="ed-scroll">
+      <input class="ed-title-in" id="ed-title" placeholder="Title" type="text"/>
+      <div class="tpicker" id="tpicker"></div>
+      <textarea class="ed-body-in" id="ed-body" placeholder="Start writing…"></textarea>
+    </div>
+  </div>
+
+</div>
+<script>
+var TAGS=[
+  {label:"Work",    dot:"#1a56db", bg:"rgba(26,86,219,.13)",  color:"#1a56db"},
+  {label:"Personal",dot:"#166534", bg:"rgba(22,101,52,.13)",  color:"#166534"},
+  {label:"Ideas",   dot:"#92400e", bg:"rgba(146,64,14,.13)",  color:"#92400e"},
+  {label:"Goals",   dot:"#9d174d", bg:"rgba(157,23,77,.13)",  color:"#9d174d"},
+  {label:"Journal", dot:"#5b21b6", bg:"rgba(91,33,182,.13)",  color:"#5b21b6"},
+];
+var DAYNAMES=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+var notes=[
+  {id:1,title:"Q3 Project Planning",body:"Need to finalize the roadmap by end of week. Key deliverables include the new dashboard, API refactor, and onboarding flow.",tag:"Work",createdAt:new Date(Date.now()-86400000*5).toISOString()},
+  {id:2,title:"Morning Reflection",body:"Woke up feeling calm today. Took 10 minutes to just sit quietly before checking my phone. It made a huge difference.",tag:"Journal",createdAt:new Date(Date.now()-86400000*3).toISOString()},
+  {id:3,title:"App Idea — Habit Visualizer",body:"What if there was a beautiful way to see your habits as a living organism? Each habit is a plant that grows when you tend to it.",tag:"Ideas",createdAt:new Date(Date.now()-86400000*2).toISOString()},
+  {id:4,title:"Read 20 Books This Year",body:"Currently at 11. Still on track. Reading: The Almanack of Naval Ravikant. Next: Clear Thinking by Shane Parrish.",tag:"Goals",createdAt:new Date(Date.now()-86400000*1).toISOString()},
+  {id:5,title:"Weekend Trip — Tagaytay",body:"Visited Tagaytay. The weather was perfect — cool and misty. Had bulalo at Mahogany Market. Definitely going back before the year ends.",tag:"Personal",createdAt:new Date(Date.now()-86400000*0.3).toISOString()},
+];
+
+var activeFilter="All", curScreen="s-home", activeId=null;
+var editId=null, editIsNew=false, editorTag="Personal", curTab="notes";
+var today=new Date();
+var calYear=today.getFullYear(), calMonth=today.getMonth(), calSelected=null;
+
+function toggleTheme(){
+  var h=document.documentElement;
+  h.setAttribute("data-theme", h.getAttribute("data-theme")==="dark"?"light":"dark");
+}
+
+function ti(name){
+  for(var i=0;i<TAGS.length;i++){if(TAGS[i].label===name)return TAGS[i];}
+  return {dot:"#8e8e93",bg:"rgba(142,142,147,.12)",color:"#8e8e93"};
+}
+
+function fmtDate(iso){
+  return new Date(iso).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+}
+
+function dateKey(d){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function noteKey(iso){return dateKey(new Date(iso));}
+
+function setTab(t){
+  curTab=t;
+  var tabs=["notes","cal","dash"];
+  for(var i=0;i<tabs.length;i++){
+    var el=document.getElementById("tab-"+tabs[i]);
+    if(el) el.style.display="none";
+    var bn=document.getElementById("bn-"+tabs[i]);
+    if(bn) bn.classList.toggle("on", tabs[i]===t);
+  }
+  var active=document.getElementById("tab-"+t);
+  active.style.display="flex";
+  active.style.flexDirection="column";
+  var titles={notes:"Notes",cal:"Calendar",dash:"Progress"};
+  document.getElementById("home-title").textContent=titles[t]||"Notes";
+  if(t==="notes") renderNotes();
+  else if(t==="cal") renderCal();
+  else if(t==="dash") renderDash();
+}
+
+function goTo(id){
+  document.getElementById(curScreen).classList.remove("visible");
+  document.getElementById(curScreen).classList.add("hidden-left");
+  document.getElementById(id).classList.remove("hidden-right","hidden-left");
+  document.getElementById(id).classList.add("visible");
+  curScreen=id;
+}
+
+function goBack(id){
+  document.getElementById(curScreen).classList.remove("visible");
+  document.getElementById(curScreen).classList.add("hidden-right");
+  document.getElementById(id).classList.remove("hidden-left","hidden-right");
+  document.getElementById(id).classList.add("visible");
+  curScreen=id;
+  if(id==="s-home"){
+    if(curTab==="notes") renderNotes();
+    else if(curTab==="cal") renderCal();
+    else if(curTab==="dash") renderDash();
+  }
+}
+
+function renderChips(){
+  var html='<button class="chip'+(activeFilter==="All"?" on":"")+'" onclick="filterTag(\'All\')" style="'+(activeFilter==="All"?"background:var(--accent);color:#fff;border-color:var(--accent)":"")+'" >All</button>';
+  for(var i=0;i<TAGS.length;i++){
+    var t=TAGS[i], on=activeFilter===t.label;
+    html+='<button class="chip'+(on?" on":"")+'" onclick="filterTag(\''+t.label+'\')" style="'+(on?"background:"+t.bg+";color:"+t.color+";border-color:"+t.dot:"")+'">'
+      +'<span class="chip-dot" style="background:'+t.dot+'"></span>'+t.label+'</button>';
+  }
+  document.getElementById("chips").innerHTML=html;
+}
+
+function filterTag(t){activeFilter=t;renderNotes();}
+
+function getFiltered(){
+  var q=document.getElementById("srch").value.toLowerCase();
+  return notes.filter(function(n){
+    var tagOk=activeFilter==="All"||n.tag===activeFilter;
+    var txtOk=!q||n.title.toLowerCase().indexOf(q)>-1||n.body.toLowerCase().indexOf(q)>-1;
+    return tagOk&&txtOk;
+  });
+}
+
+function renderNotes(){
+  renderChips();
+  var fl=getFiltered();
+  var el=document.getElementById("notes-list");
+  if(!fl.length){el.innerHTML='<div class="no-notes">No notes found</div>';return;}
+  var html="";
+  for(var i=0;i<fl.length;i++){
+    var n=fl[i], t=ti(n.tag);
+    html+='<div class="ncard" onclick="openNote('+n.id+')">'
+      +'<div class="nc-top"><span class="nc-title">'+(n.title||"Untitled")+'</span>'
+      +'<span class="pill" style="background:'+t.bg+';color:'+t.color+'">'+n.tag+'</span></div>'
+      +'<div class="nc-snip">'+n.body+'</div>'
+      +'<div class="nc-date">'+fmtDate(n.createdAt)+'</div></div>';
+  }
+  el.innerHTML=html;
+}
+
+function calPrev(){if(calMonth===0){calMonth=11;calYear--;}else calMonth--;renderCal();}
+function calNext(){if(calMonth===11){calMonth=0;calYear++;}else calMonth++;renderCal();}
+
+function renderCal(){
+  document.getElementById("cal-month-label").textContent=MONTHS[calMonth]+" "+calYear;
+  var daysHtml="";
+  for(var i=0;i<DAYNAMES.length;i++) daysHtml+='<div class="cal-day-lbl">'+DAYNAMES[i][0]+'</div>';
+  document.getElementById("cal-days-row").innerHTML=daysHtml;
+
+  var first=new Date(calYear,calMonth,1).getDay();
+  var dim=new Date(calYear,calMonth+1,0).getDate();
+  var dip=new Date(calYear,calMonth,0).getDate();
+  var todayKey=dateKey(today);
+  var nkSet={};
+  for(var i=0;i<notes.length;i++) nkSet[noteKey(notes[i].createdAt)]=true;
+
+  var cells=[];
+  for(var i=first-1;i>=0;i--) cells.push({num:dip-i,key:dateKey(new Date(calYear,calMonth-1,dip-i)),cur:false});
+  for(var d=1;d<=dim;d++) cells.push({num:d,key:dateKey(new Date(calYear,calMonth,d)),cur:true});
+  var nd=1;
+  while(cells.length<42){cells.push({num:nd,key:dateKey(new Date(calYear,calMonth+1,nd)),cur:false});nd++;}
+
+  var gridHtml="";
+  for(var i=0;i<cells.length;i++){
+    var c=cells[i];
+    var cls="cal-cell";
+    if(!c.cur) cls+=" other-month";
+    if(c.key===todayKey && calSelected!==c.key) cls+=" today";
+    if(calSelected===c.key) cls+=" selected";
+    if(nkSet[c.key]) cls+=" has-notes";
+    gridHtml+='<div class="'+cls+'" onclick="calSelectDay(\''+c.key+'\')"><span class="cal-num">'+c.num+'</span></div>';
+  }
+  document.getElementById("cal-grid").innerHTML=gridHtml;
+  renderCalNotes();
+}
+
+function calSelectDay(key){
+  calSelected=(calSelected===key)?null:key;
+  renderCal();
+}
+
+function renderCalNotes(){
+  var titleEl=document.getElementById("cal-notes-title");
+  var listEl=document.getElementById("cal-notes-list");
+  if(!calSelected){
+    titleEl.textContent="Select a day";
+    listEl.innerHTML='<div class="cal-empty">Tap a date above</div>';
+    return;
+  }
+  var d=new Date(calSelected+"T00:00:00");
+  titleEl.textContent=d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  var dn=notes.filter(function(n){return noteKey(n.createdAt)===calSelected;});
+  if(!dn.length){listEl.innerHTML='<div class="cal-empty">No notes on this day</div>';return;}
+  var html="";
+  for(var i=0;i<dn.length;i++){
+    var n=dn[i], t=ti(n.tag);
+    html+='<div class="cal-note-item" onclick="openNote('+n.id+')">'
+      +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px">'
+      +'<span class="cal-ni-title">'+(n.title||"Untitled")+'</span>'
+      +'<span class="pill" style="background:'+t.bg+';color:'+t.color+';font-size:10px">'+n.tag+'</span></div>'
+      +'<div class="cal-ni-snip">'+n.body+'</div></div>';
+  }
+  listEl.innerHTML=html;
+}
+
+function openNote(id){
+  activeId=id;
+  var n=null;
+  for(var i=0;i<notes.length;i++){if(notes[i].id===id){n=notes[i];break;}}
+  if(!n)return;
+  var t=ti(n.tag);
+  document.getElementById("dtop-title").textContent=n.title||"Untitled";
+  document.getElementById("detail-inner").innerHTML=
+    '<div class="d-title">'+(n.title||"Untitled")+'</div>'
+    +'<div class="d-meta"><span class="pill" style="background:'+t.bg+';color:'+t.color+'">'+n.tag+'</span>'
+    +'<span class="d-date">'+fmtDate(n.createdAt)+'</span></div>'
+    +'<div class="d-body">'+n.body+'</div>';
+  goTo("s-detail");
+}
+
+function editCurrentNote(){
+  var n=null;
+  for(var i=0;i<notes.length;i++){if(notes[i].id===activeId){n=notes[i];break;}}
+  if(n) openEditor(n);
+}
+
+function deleteCurrentNote(){
+  notes=notes.filter(function(n){return n.id!==activeId;});
+  activeId=null;
+  goBack("s-home");
+}
+
+function openEditor(note){
+  if(note){
+    editId=note.id; editIsNew=false;
+    document.getElementById("ed-title").value=note.title;
+    document.getElementById("ed-body").value=note.body;
+    document.getElementById("etop-title").textContent="Edit Note";
+    renderTagPicker(note.tag);
+  } else {
+    editId=Date.now(); editIsNew=true;
+    document.getElementById("ed-title").value="";
+    document.getElementById("ed-body").value="";
+    document.getElementById("etop-title").textContent="New Note";
+    renderTagPicker("Personal");
+  }
+  goTo("s-editor");
+  setTimeout(function(){document.getElementById("ed-title").focus();},320);
+}
+
+function cancelEditor(){
+  if(editIsNew) goBack("s-home");
+  else goBack("s-detail");
+}
+
+function renderTagPicker(sel){
+  editorTag=sel;
+  var html="";
+  for(var i=0;i<TAGS.length;i++){
+    var t=TAGS[i], on=t.label===sel;
+    html+='<button class="tpbtn'+(on?" on":"")+'" onclick="setTag(\''+t.label+'\')" style="'+(on?"background:"+t.bg+";color:"+t.color:"")+'">'+t.label+'</button>';
+  }
+  document.getElementById("tpicker").innerHTML=html;
+}
+
+function setTag(t){renderTagPicker(t);}
+
+function saveNote(){
+  var title=document.getElementById("ed-title").value.trim();
+  var body=document.getElementById("ed-body").value.trim();
+  if(!title&&!body)return;
+  if(editIsNew){
+    notes.unshift({id:editId,title:title,body:body,tag:editorTag,createdAt:new Date().toISOString()});
+    activeId=editId;
+    goBack("s-home");
+  } else {
+    for(var i=0;i<notes.length;i++){
+      if(notes[i].id===editId){notes[i].title=title;notes[i].body=body;notes[i].tag=editorTag;break;}
+    }
+    goBack("s-detail");
+    setTimeout(function(){openNote(editId);},10);
+  }
+}
+
+function renderDash(){
+  var tc={};
+  for(var i=0;i<TAGS.length;i++) tc[TAGS[i].label]=0;
+  for(var i=0;i<notes.length;i++){if(tc[notes[i].tag]!==undefined) tc[notes[i].tag]++;}
+  var last7=[];
+  for(var i=6;i>=0;i--){
+    var d=new Date(); d.setDate(d.getDate()-i);
+    var dk=dateKey(d);
+    var cnt=0;
+    for(var j=0;j<notes.length;j++){if(noteKey(notes[j].createdAt)===dk)cnt++;}
+    last7.push({lbl:DAYNAMES[d.getDay()].substring(0,2),cnt:cnt});
+  }
+  var mx=1;
+  for(var i=0;i<last7.length;i++){if(last7[i].cnt>mx)mx=last7[i].cnt;}
+  var activeDays=0;
+  for(var i=0;i<last7.length;i++){if(last7[i].cnt>0)activeDays++;}
+  var tagsUsed=0;
+  for(var k in tc){if(tc[k]>0)tagsUsed++;}
+
+  var barsHtml="";
+  for(var i=0;i<last7.length;i++){
+    var h=Math.round((last7[i].cnt/mx)*68+(last7[i].cnt>0?8:4));
+    barsHtml+='<div class="bc"><div class="bar'+(last7[i].cnt>0?" has":"")+'" style="height:'+h+'px;min-height:4px"></div></div>';
+  }
+  var lblsHtml="";
+  for(var i=0;i<last7.length;i++){
+    lblsHtml+='<div class="blbl" style="flex:1;text-align:center">'+last7[i].lbl+'</div>';
+  }
+  var tagRowsHtml="";
+  for(var i=0;i<TAGS.length;i++){
+    var t=TAGS[i];
+    var pct=notes.length?Math.round((tc[t.label]/notes.length)*100):0;
+    tagRowsHtml+='<div class="trow">'
+      +'<span class="trdot" style="background:'+t.dot+'"></span>'
+      +'<span class="trlbl">'+t.label+'</span>'
+      +'<div class="trk"><div class="trf" style="width:'+pct+'%;background:'+t.dot+'"></div></div>'
+      +'<span class="trct">'+tc[t.label]+'</span></div>';
+  }
+
+  document.getElementById("dash-inner").innerHTML=
+    '<div class="sgrid">'
+    +'<div class="scard"><div class="s-ico" style="color:var(--accent)"><i class="ti ti-notebook"></i></div><div class="s-val">'+notes.length+'</div><div class="s-lab">Notes</div></div>'
+    +'<div class="scard"><div class="s-ico" style="color:var(--success)"><i class="ti ti-flame"></i></div><div class="s-val">'+activeDays+'</div><div class="s-lab">Active Days</div></div>'
+    +'<div class="scard"><div class="s-ico" style="color:var(--warn)"><i class="ti ti-tag"></i></div><div class="s-val">'+tagsUsed+'</div><div class="s-lab">Tags Used</div></div>'
+    +'</div>'
+    +'<div class="sh" style="margin-bottom:10px">This Week</div>'
+    +'<div class="cbox"><div class="bars">'+barsHtml+'</div><div style="display:flex;gap:5px;margin-top:5px">'+lblsHtml+'</div></div>'
+    +'<div class="sh" style="margin-bottom:10px">By Tag</div>'
+    +'<div class="tcard">'+tagRowsHtml+'</div>';
+}
+
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&curScreen==="s-editor") cancelEditor();
+  if((e.metaKey||e.ctrlKey)&&e.key==="s"&&curScreen==="s-editor"){e.preventDefault();saveNote();}
+});
+
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}
+
+renderNotes();
+</script>
+</body>
+</html>

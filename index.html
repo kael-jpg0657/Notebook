@@ -53,7 +53,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .home-title{flex:1;font-size:22px;font-weight:800;color:var(--txt1);letter-spacing:-.04em}
 .bottom-nav{height:var(--nav-h);min-height:var(--nav-h);display:flex;border-top:.5px solid var(--border);background:var(--bg1);flex-shrink:0;transition:background .3s;padding-bottom:4px}
 .bn-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;background:transparent;cursor:pointer;color:var(--txt4);font-size:10px;font-family:inherit;font-weight:500;transition:color .15s}
-.bn-btn i{font-size:23px}
+.bn-btn i{font-size:22px}
 .bn-btn.on{color:var(--accent)}
 .fab{position:absolute;bottom:calc(var(--nav-h) + 14px);right:18px;width:52px;height:52px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,122,255,.4);z-index:20;transition:transform .15s}
 .fab:active{transform:scale(.91)}
@@ -77,6 +77,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .nc-snip{font-size:13px;color:var(--txt3);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.5;margin-bottom:6px}
 .nc-date{font-size:11.5px;color:var(--txt4)}
 .no-notes{text-align:center;padding:40px 20px;color:var(--txt4);font-size:14px}
+/* Calendar */
 .cal-wrap{flex:1;overflow-y:auto;display:flex;flex-direction:column}
 .cal-wrap::-webkit-scrollbar{display:none}
 .cal-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 8px;flex-shrink:0}
@@ -102,6 +103,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .cal-ni-title{font-size:14px;font-weight:600;color:var(--txt1);margin-bottom:3px}
 .cal-ni-snip{font-size:12.5px;color:var(--txt3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cal-empty{text-align:center;padding:24px 0;color:var(--txt4);font-size:13px}
+/* Dashboard */
 .dash-scroll{flex:1;overflow-y:auto;padding:16px 16px 32px}
 .dash-scroll::-webkit-scrollbar{display:none}
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
@@ -124,12 +126,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .trk{flex:1;background:var(--bg3);border-radius:99px;height:5px;overflow:hidden}
 .trf{height:100%;border-radius:99px;transition:width .4s ease}
 .trct{font-size:12px;color:var(--txt4);width:18px;text-align:right;font-weight:500}
+/* Detail */
 .detail-scroll{flex:1;overflow-y:auto;padding:20px 20px 32px}
 .detail-scroll::-webkit-scrollbar{display:none}
 .d-title{font-size:24px;font-weight:800;color:var(--txt1);letter-spacing:-.04em;line-height:1.25;margin-bottom:10px}
 .d-meta{display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap}
 .d-date{font-size:12.5px;color:var(--txt3)}
 .d-body{font-size:16px;color:var(--txt2);line-height:1.85;white-space:pre-wrap}
+/* Editor */
 .ed-scroll{flex:1;overflow-y:auto;padding:16px 20px 32px;display:flex;flex-direction:column}
 .ed-scroll::-webkit-scrollbar{display:none}
 .ed-title-in{font-size:22px;font-weight:800;color:var(--txt1);border:none;outline:none;background:transparent;width:100%;font-family:inherit;letter-spacing:-.04em;margin-bottom:12px;padding:0}
@@ -139,6 +143,49 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .tpbtn.on{border-color:transparent}
 .ed-body-in{flex:1;min-height:220px;font-size:16px;color:var(--txt2);border:none;outline:none;background:transparent;width:100%;resize:none;line-height:1.85;font-family:inherit;padding:0}
 .ed-body-in::placeholder{color:var(--txt4)}
+/* Settings / Import-Export */
+.set-scroll{flex:1;overflow-y:auto;padding:16px 16px 32px}
+.set-scroll::-webkit-scrollbar{display:none}
+.set-section{margin-bottom:22px}
+.set-label{font-size:12px;font-weight:700;color:var(--txt4);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;padding:0 4px}
+.set-card{background:var(--bg2);border-radius:var(--r);overflow:hidden;transition:background .3s}
+.set-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:.5px solid var(--border);cursor:pointer;transition:background .12s}
+.set-row:last-child{border-bottom:none}
+.set-row:active{background:var(--bg3)}
+.set-row-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px;color:#fff}
+.set-row-text{flex:1}
+.set-row-title{font-size:15px;font-weight:600;color:var(--txt1);margin-bottom:1px}
+.set-row-sub{font-size:12px;color:var(--txt3)}
+.set-row-arrow{color:var(--txt4);font-size:14px}
+.storage-bar-wrap{background:var(--bg2);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.storage-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.storage-title{font-size:15px;font-weight:600;color:var(--txt1)}
+.storage-pct{font-size:13px;font-weight:600;color:var(--accent)}
+.storage-track{background:var(--bg3);border-radius:99px;height:6px;overflow:hidden;margin-bottom:8px}
+.storage-fill{height:100%;border-radius:99px;background:var(--accent);transition:width .4s ease}
+.storage-detail{display:flex;justify-content:space-between}
+.storage-used{font-size:12px;color:var(--txt3)}
+.storage-total{font-size:12px;color:var(--txt4)}
+.storage-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.storage-mini{background:var(--bg2);border-radius:var(--rs);padding:12px 14px}
+.sm-val{font-size:20px;font-weight:700;color:var(--txt1);letter-spacing:-.03em}
+.sm-lab{font-size:11px;color:var(--txt3);margin-top:2px}
+/* Toast */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:#1c1c1e;color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;font-weight:500;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-overlay.show{opacity:1;pointer-events:all}
+.modal-sheet{background:var(--bg1);border-radius:20px 20px 0 0;padding:20px 20px 40px;width:100%;max-width:430px;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.modal-overlay.show .modal-sheet{transform:translateY(0)}
+.modal-handle{width:36px;height:4px;border-radius:99px;background:var(--bg3);margin:0 auto 16px}
+.modal-title{font-size:17px;font-weight:700;color:var(--txt1);margin-bottom:6px}
+.modal-sub{font-size:13px;color:var(--txt3);margin-bottom:20px;line-height:1.5}
+.modal-btn{width:100%;padding:14px;border-radius:var(--rs);border:none;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:10px;transition:opacity .15s}
+.modal-btn:active{opacity:.8}
+.modal-btn.primary{background:var(--accent);color:#fff}
+.modal-btn.danger{background:var(--danger);color:#fff}
+.modal-btn.ghost{background:var(--bg2);color:var(--txt1)}
 </style>
 </head>
 <body>
@@ -150,7 +197,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <span class="home-title" id="home-title">Notes</span>
       <button class="tog" onclick="toggleTheme()"><div class="tog-k"></div></button>
     </div>
-
     <!-- NOTES TAB -->
     <div id="tab-notes" style="display:flex;flex-direction:column;flex:1;overflow:hidden;position:relative">
       <div class="srch-wrap">
@@ -160,7 +206,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <div class="notes-scroll" id="notes-list"></div>
       <div class="fab" onclick="openEditor(null)"><i class="ti ti-plus"></i></div>
     </div>
-
     <!-- CALENDAR TAB -->
     <div id="tab-cal" style="display:none;flex:1;overflow:hidden;flex-direction:column">
       <div class="cal-wrap">
@@ -177,17 +222,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
         </div>
       </div>
     </div>
-
     <!-- DASHBOARD TAB -->
     <div id="tab-dash" style="display:none;flex:1;overflow:hidden">
       <div class="dash-scroll" id="dash-inner"></div>
+    </div>
+    <!-- SETTINGS TAB -->
+    <div id="tab-set" style="display:none;flex:1;overflow:hidden">
+      <div class="set-scroll" id="set-inner"></div>
     </div>
 
     <div class="bottom-nav">
       <button class="bn-btn on" id="bn-notes" onclick="setTab('notes')"><i class="ti ti-notebook"></i>Notes</button>
       <button class="bn-btn" id="bn-cal" onclick="setTab('cal')"><i class="ti ti-calendar"></i>Calendar</button>
       <button class="bn-btn" id="bn-dash" onclick="setTab('dash')"><i class="ti ti-chart-bar"></i>Progress</button>
-      <button class="bn-btn" onclick="openEditor(null)"><i class="ti ti-plus"></i>New</button>
+      <button class="bn-btn" id="bn-set" onclick="setTab('set')"><i class="ti ti-settings"></i>Settings</button>
     </div>
   </div>
 
@@ -217,6 +265,35 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   </div>
 
 </div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Import Modal -->
+<div class="modal-overlay" id="import-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Import Notes</div>
+    <div class="modal-sub">Paste your exported JSON below, or select a .json file to import your notes.</div>
+    <textarea id="import-text" style="width:100%;height:110px;border-radius:10px;border:.5px solid var(--border2);background:var(--bg2);color:var(--txt1);font-size:13px;padding:10px 12px;font-family:inherit;resize:none;outline:none;margin-bottom:12px" placeholder='Paste JSON here or use file picker…'></textarea>
+    <input type="file" id="import-file" accept=".json" style="display:none" onchange="handleImportFile(event)"/>
+    <button class="modal-btn ghost" onclick="document.getElementById('import-file').click()"><i class="ti ti-file-upload" style="margin-right:6px"></i>Choose File</button>
+    <button class="modal-btn primary" onclick="doImport()"><i class="ti ti-download" style="margin-right:6px"></i>Import Notes</button>
+    <button class="modal-btn ghost" onclick="closeModal('import-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- Clear Modal -->
+<div class="modal-overlay" id="clear-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Clear All Notes</div>
+    <div class="modal-sub">This will permanently delete all your notes. This action cannot be undone.</div>
+    <button class="modal-btn danger" onclick="doClear()"><i class="ti ti-trash" style="margin-right:6px"></i>Delete All Notes</button>
+    <button class="modal-btn ghost" onclick="closeModal('clear-modal')">Cancel</button>
+  </div>
+</div>
+
 <script>
 var TAGS=[
   {label:"Work",    dot:"#1a56db", bg:"rgba(26,86,219,.13)",  color:"#1a56db"},
@@ -228,42 +305,73 @@ var TAGS=[
 var DAYNAMES=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 
-var notes=[
-  {id:1,title:"Q3 Project Planning",body:"Need to finalize the roadmap by end of week. Key deliverables include the new dashboard, API refactor, and onboarding flow.",tag:"Work",createdAt:new Date(Date.now()-86400000*5).toISOString()},
-  {id:2,title:"Morning Reflection",body:"Woke up feeling calm today. Took 10 minutes to just sit quietly before checking my phone. It made a huge difference.",tag:"Journal",createdAt:new Date(Date.now()-86400000*3).toISOString()},
-  {id:3,title:"App Idea — Habit Visualizer",body:"What if there was a beautiful way to see your habits as a living organism? Each habit is a plant that grows when you tend to it.",tag:"Ideas",createdAt:new Date(Date.now()-86400000*2).toISOString()},
-  {id:4,title:"Read 20 Books This Year",body:"Currently at 11. Still on track. Reading: The Almanack of Naval Ravikant. Next: Clear Thinking by Shane Parrish.",tag:"Goals",createdAt:new Date(Date.now()-86400000*1).toISOString()},
-  {id:5,title:"Weekend Trip — Tagaytay",body:"Visited Tagaytay. The weather was perfect — cool and misty. Had bulalo at Mahogany Market. Definitely going back before the year ends.",tag:"Personal",createdAt:new Date(Date.now()-86400000*0.3).toISOString()},
-];
-
+var notes=[];
 var activeFilter="All", curScreen="s-home", activeId=null;
 var editId=null, editIsNew=false, editorTag="Personal", curTab="notes";
 var today=new Date();
 var calYear=today.getFullYear(), calMonth=today.getMonth(), calSelected=null;
 
+/* ── LocalStorage ── */
+function saveToStorage(){
+  try{ localStorage.setItem("journal_notes", JSON.stringify(notes)); }catch(e){}
+}
+function loadFromStorage(){
+  try{
+    var raw=localStorage.getItem("journal_notes");
+    if(raw){ notes=JSON.parse(raw); return; }
+  }catch(e){}
+  notes=[
+    {id:1,title:"Q3 Project Planning",body:"Need to finalize the roadmap by end of week. Key deliverables include the new dashboard, API refactor, and onboarding flow.",tag:"Work",createdAt:new Date(Date.now()-86400000*5).toISOString()},
+    {id:2,title:"Morning Reflection",body:"Woke up feeling calm today. Took 10 minutes to just sit quietly before checking my phone. It made a huge difference.",tag:"Journal",createdAt:new Date(Date.now()-86400000*3).toISOString()},
+    {id:3,title:"App Idea — Habit Visualizer",body:"What if there was a beautiful way to see your habits as a living organism? Each habit is a plant that grows when you tend to it.",tag:"Ideas",createdAt:new Date(Date.now()-86400000*2).toISOString()},
+    {id:4,title:"Read 20 Books This Year",body:"Currently at 11. Still on track. Reading: The Almanack of Naval Ravikant. Next: Clear Thinking by Shane Parrish.",tag:"Goals",createdAt:new Date(Date.now()-86400000*1).toISOString()},
+    {id:5,title:"Weekend Trip — Tagaytay",body:"Visited Tagaytay. The weather was perfect — cool and misty. Had bulalo at Mahogany Market. Definitely going back before the year ends.",tag:"Personal",createdAt:new Date(Date.now()-86400000*0.3).toISOString()},
+  ];
+  saveToStorage();
+}
+
+/* ── Toast ── */
+function showToast(msg){
+  var t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  setTimeout(function(){t.classList.remove("show");},2400);
+}
+
+/* ── Modal ── */
+function openModal(id){document.getElementById(id).classList.add("show");}
+function closeModal(id){document.getElementById(id).classList.remove("show");}
+
+/* ── Theme ── */
 function toggleTheme(){
   var h=document.documentElement;
   h.setAttribute("data-theme", h.getAttribute("data-theme")==="dark"?"light":"dark");
 }
 
+/* ── Helpers ── */
 function ti(name){
   for(var i=0;i<TAGS.length;i++){if(TAGS[i].label===name)return TAGS[i];}
   return {dot:"#8e8e93",bg:"rgba(142,142,147,.12)",color:"#8e8e93"};
 }
-
-function fmtDate(iso){
-  return new Date(iso).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
-}
-
-function dateKey(d){
-  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
-
+function fmtDate(iso){return new Date(iso).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});}
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function noteKey(iso){return dateKey(new Date(iso));}
 
+/* ── Storage size calc ── */
+function getStorageInfo(){
+  var raw="";
+  try{ raw=localStorage.getItem("journal_notes")||""; }catch(e){}
+  var bytes=new Blob([raw]).size;
+  var kb=(bytes/1024).toFixed(1);
+  var maxKb=5120; // 5MB estimate
+  var pct=Math.min(Math.round((bytes/1024/maxKb)*100),100);
+  return {bytes:bytes, kb:kb, pct:pct, maxKb:maxKb, count:notes.length,
+    avgBytes: notes.length ? Math.round(bytes/notes.length) : 0};
+}
+
+/* ── Tab switch ── */
 function setTab(t){
   curTab=t;
-  var tabs=["notes","cal","dash"];
+  var tabs=["notes","cal","dash","set"];
   for(var i=0;i<tabs.length;i++){
     var el=document.getElementById("tab-"+tabs[i]);
     if(el) el.style.display="none";
@@ -273,13 +381,15 @@ function setTab(t){
   var active=document.getElementById("tab-"+t);
   active.style.display="flex";
   active.style.flexDirection="column";
-  var titles={notes:"Notes",cal:"Calendar",dash:"Progress"};
+  var titles={notes:"Notes",cal:"Calendar",dash:"Progress",set:"Settings"};
   document.getElementById("home-title").textContent=titles[t]||"Notes";
   if(t==="notes") renderNotes();
   else if(t==="cal") renderCal();
   else if(t==="dash") renderDash();
+  else if(t==="set") renderSettings();
 }
 
+/* ── Nav ── */
 function goTo(id){
   document.getElementById(curScreen).classList.remove("visible");
   document.getElementById(curScreen).classList.add("hidden-left");
@@ -287,7 +397,6 @@ function goTo(id){
   document.getElementById(id).classList.add("visible");
   curScreen=id;
 }
-
 function goBack(id){
   document.getElementById(curScreen).classList.remove("visible");
   document.getElementById(curScreen).classList.add("hidden-right");
@@ -298,11 +407,13 @@ function goBack(id){
     if(curTab==="notes") renderNotes();
     else if(curTab==="cal") renderCal();
     else if(curTab==="dash") renderDash();
+    else if(curTab==="set") renderSettings();
   }
 }
 
+/* ── Chips ── */
 function renderChips(){
-  var html='<button class="chip'+(activeFilter==="All"?" on":"")+'" onclick="filterTag(\'All\')" style="'+(activeFilter==="All"?"background:var(--accent);color:#fff;border-color:var(--accent)":"")+'" >All</button>';
+  var html='<button class="chip'+(activeFilter==="All"?" on":"")+'" onclick="filterTag(\'All\')" style="'+(activeFilter==="All"?"background:var(--accent);color:#fff;border-color:var(--accent)":"")+'">All</button>';
   for(var i=0;i<TAGS.length;i++){
     var t=TAGS[i], on=activeFilter===t.label;
     html+='<button class="chip'+(on?" on":"")+'" onclick="filterTag(\''+t.label+'\')" style="'+(on?"background:"+t.bg+";color:"+t.color+";border-color:"+t.dot:"")+'">'
@@ -310,9 +421,9 @@ function renderChips(){
   }
   document.getElementById("chips").innerHTML=html;
 }
-
 function filterTag(t){activeFilter=t;renderNotes();}
 
+/* ── Notes ── */
 function getFiltered(){
   var q=document.getElementById("srch").value.toLowerCase();
   return notes.filter(function(n){
@@ -321,7 +432,6 @@ function getFiltered(){
     return tagOk&&txtOk;
   });
 }
-
 function renderNotes(){
   renderChips();
   var fl=getFiltered();
@@ -339,28 +449,25 @@ function renderNotes(){
   el.innerHTML=html;
 }
 
+/* ── Calendar ── */
 function calPrev(){if(calMonth===0){calMonth=11;calYear--;}else calMonth--;renderCal();}
 function calNext(){if(calMonth===11){calMonth=0;calYear++;}else calMonth++;renderCal();}
-
 function renderCal(){
   document.getElementById("cal-month-label").textContent=MONTHS[calMonth]+" "+calYear;
   var daysHtml="";
   for(var i=0;i<DAYNAMES.length;i++) daysHtml+='<div class="cal-day-lbl">'+DAYNAMES[i][0]+'</div>';
   document.getElementById("cal-days-row").innerHTML=daysHtml;
-
   var first=new Date(calYear,calMonth,1).getDay();
   var dim=new Date(calYear,calMonth+1,0).getDate();
   var dip=new Date(calYear,calMonth,0).getDate();
   var todayKey=dateKey(today);
   var nkSet={};
   for(var i=0;i<notes.length;i++) nkSet[noteKey(notes[i].createdAt)]=true;
-
   var cells=[];
   for(var i=first-1;i>=0;i--) cells.push({num:dip-i,key:dateKey(new Date(calYear,calMonth-1,dip-i)),cur:false});
   for(var d=1;d<=dim;d++) cells.push({num:d,key:dateKey(new Date(calYear,calMonth,d)),cur:true});
   var nd=1;
   while(cells.length<42){cells.push({num:nd,key:dateKey(new Date(calYear,calMonth+1,nd)),cur:false});nd++;}
-
   var gridHtml="";
   for(var i=0;i<cells.length;i++){
     var c=cells[i];
@@ -374,20 +481,11 @@ function renderCal(){
   document.getElementById("cal-grid").innerHTML=gridHtml;
   renderCalNotes();
 }
-
-function calSelectDay(key){
-  calSelected=(calSelected===key)?null:key;
-  renderCal();
-}
-
+function calSelectDay(key){calSelected=(calSelected===key)?null:key;renderCal();}
 function renderCalNotes(){
   var titleEl=document.getElementById("cal-notes-title");
   var listEl=document.getElementById("cal-notes-list");
-  if(!calSelected){
-    titleEl.textContent="Select a day";
-    listEl.innerHTML='<div class="cal-empty">Tap a date above</div>';
-    return;
-  }
+  if(!calSelected){titleEl.textContent="Select a day";listEl.innerHTML='<div class="cal-empty">Tap a date above</div>';return;}
   var d=new Date(calSelected+"T00:00:00");
   titleEl.textContent=d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
   var dn=notes.filter(function(n){return noteKey(n.createdAt)===calSelected;});
@@ -404,6 +502,7 @@ function renderCalNotes(){
   listEl.innerHTML=html;
 }
 
+/* ── Note detail ── */
 function openNote(id){
   activeId=id;
   var n=null;
@@ -418,19 +517,20 @@ function openNote(id){
     +'<div class="d-body">'+n.body+'</div>';
   goTo("s-detail");
 }
-
 function editCurrentNote(){
   var n=null;
   for(var i=0;i<notes.length;i++){if(notes[i].id===activeId){n=notes[i];break;}}
   if(n) openEditor(n);
 }
-
 function deleteCurrentNote(){
   notes=notes.filter(function(n){return n.id!==activeId;});
+  saveToStorage();
   activeId=null;
   goBack("s-home");
+  showToast("Note deleted");
 }
 
+/* ── Editor ── */
 function openEditor(note){
   if(note){
     editId=note.id; editIsNew=false;
@@ -448,12 +548,10 @@ function openEditor(note){
   goTo("s-editor");
   setTimeout(function(){document.getElementById("ed-title").focus();},320);
 }
-
 function cancelEditor(){
   if(editIsNew) goBack("s-home");
   else goBack("s-detail");
 }
-
 function renderTagPicker(sel){
   editorTag=sel;
   var html="";
@@ -463,9 +561,7 @@ function renderTagPicker(sel){
   }
   document.getElementById("tpicker").innerHTML=html;
 }
-
 function setTag(t){renderTagPicker(t);}
-
 function saveNote(){
   var title=document.getElementById("ed-title").value.trim();
   var body=document.getElementById("ed-body").value.trim();
@@ -473,16 +569,21 @@ function saveNote(){
   if(editIsNew){
     notes.unshift({id:editId,title:title,body:body,tag:editorTag,createdAt:new Date().toISOString()});
     activeId=editId;
+    saveToStorage();
     goBack("s-home");
+    showToast("Note saved");
   } else {
     for(var i=0;i<notes.length;i++){
       if(notes[i].id===editId){notes[i].title=title;notes[i].body=body;notes[i].tag=editorTag;break;}
     }
+    saveToStorage();
     goBack("s-detail");
+    showToast("Note updated");
     setTimeout(function(){openNote(editId);},10);
   }
 }
 
+/* ── Dashboard ── */
 function renderDash(){
   var tc={};
   for(var i=0;i<TAGS.length;i++) tc[TAGS[i].label]=0;
@@ -490,38 +591,27 @@ function renderDash(){
   var last7=[];
   for(var i=6;i>=0;i--){
     var d=new Date(); d.setDate(d.getDate()-i);
-    var dk=dateKey(d);
-    var cnt=0;
+    var dk=dateKey(d), cnt=0;
     for(var j=0;j<notes.length;j++){if(noteKey(notes[j].createdAt)===dk)cnt++;}
     last7.push({lbl:DAYNAMES[d.getDay()].substring(0,2),cnt:cnt});
   }
   var mx=1;
   for(var i=0;i<last7.length;i++){if(last7[i].cnt>mx)mx=last7[i].cnt;}
-  var activeDays=0;
-  for(var i=0;i<last7.length;i++){if(last7[i].cnt>0)activeDays++;}
-  var tagsUsed=0;
-  for(var k in tc){if(tc[k]>0)tagsUsed++;}
-
+  var activeDays=0; for(var i=0;i<last7.length;i++){if(last7[i].cnt>0)activeDays++;}
+  var tagsUsed=0; for(var k in tc){if(tc[k]>0)tagsUsed++;}
   var barsHtml="";
   for(var i=0;i<last7.length;i++){
     var h=Math.round((last7[i].cnt/mx)*68+(last7[i].cnt>0?8:4));
     barsHtml+='<div class="bc"><div class="bar'+(last7[i].cnt>0?" has":"")+'" style="height:'+h+'px;min-height:4px"></div></div>';
   }
   var lblsHtml="";
-  for(var i=0;i<last7.length;i++){
-    lblsHtml+='<div class="blbl" style="flex:1;text-align:center">'+last7[i].lbl+'</div>';
-  }
+  for(var i=0;i<last7.length;i++) lblsHtml+='<div class="blbl" style="flex:1;text-align:center">'+last7[i].lbl+'</div>';
   var tagRowsHtml="";
   for(var i=0;i<TAGS.length;i++){
     var t=TAGS[i];
     var pct=notes.length?Math.round((tc[t.label]/notes.length)*100):0;
-    tagRowsHtml+='<div class="trow">'
-      +'<span class="trdot" style="background:'+t.dot+'"></span>'
-      +'<span class="trlbl">'+t.label+'</span>'
-      +'<div class="trk"><div class="trf" style="width:'+pct+'%;background:'+t.dot+'"></div></div>'
-      +'<span class="trct">'+tc[t.label]+'</span></div>';
+    tagRowsHtml+='<div class="trow"><span class="trdot" style="background:'+t.dot+'"></span><span class="trlbl">'+t.label+'</span><div class="trk"><div class="trf" style="width:'+pct+'%;background:'+t.dot+'"></div></div><span class="trct">'+tc[t.label]+'</span></div>';
   }
-
   document.getElementById("dash-inner").innerHTML=
     '<div class="sgrid">'
     +'<div class="scard"><div class="s-ico" style="color:var(--accent)"><i class="ti ti-notebook"></i></div><div class="s-val">'+notes.length+'</div><div class="s-lab">Notes</div></div>'
@@ -534,13 +624,153 @@ function renderDash(){
     +'<div class="tcard">'+tagRowsHtml+'</div>';
 }
 
+/* ── Settings ── */
+function renderSettings(){
+  var info=getStorageInfo();
+  var html=
+    '<div class="set-section">'
+    +'<div class="set-label">Storage</div>'
+    +'<div class="storage-bar-wrap">'
+    +'<div class="storage-top"><span class="storage-title">Local Storage</span><span class="storage-pct">'+info.pct+'% used</span></div>'
+    +'<div class="storage-track"><div class="storage-fill" style="width:'+info.pct+'%"></div></div>'
+    +'<div class="storage-detail"><span class="storage-used">'+info.kb+' KB used</span><span class="storage-total">~5,120 KB total</span></div>'
+    +'</div>'
+    +'<div class="storage-grid">'
+    +'<div class="storage-mini"><div class="sm-val">'+info.count+'</div><div class="sm-lab">Total Notes</div></div>'
+    +'<div class="storage-mini"><div class="sm-val">'+(info.avgBytes>0?(info.avgBytes>1024?(info.avgBytes/1024).toFixed(1)+" KB":info.avgBytes+" B"):"—")+'</div><div class="sm-lab">Avg Note Size</div></div>'
+    +'</div>'
+    +'</div>'
+
+    +'<div class="set-section">'
+    +'<div class="set-label">Data</div>'
+    +'<div class="set-card">'
+    +'<div class="set-row" onclick="doExportJSON()">'
+    +'<div class="set-row-icon" style="background:#007aff"><i class="ti ti-file-export"></i></div>'
+    +'<div class="set-row-text"><div class="set-row-title">Export as JSON</div><div class="set-row-sub">Download all notes as a .json file</div></div>'
+    +'<i class="ti ti-chevron-right set-row-arrow"></i></div>'
+
+    +'<div class="set-row" onclick="doExportTXT()">'
+    +'<div class="set-row-icon" style="background:#34c759"><i class="ti ti-file-text"></i></div>'
+    +'<div class="set-row-text"><div class="set-row-title">Export as Text</div><div class="set-row-sub">Download all notes as a .txt file</div></div>'
+    +'<i class="ti ti-chevron-right set-row-arrow"></i></div>'
+
+    +'<div class="set-row" onclick="openModal(\'import-modal\')">'
+    +'<div class="set-row-icon" style="background:#ff9500"><i class="ti ti-file-import"></i></div>'
+    +'<div class="set-row-text"><div class="set-row-title">Import Notes</div><div class="set-row-sub">Import from a JSON backup file</div></div>'
+    +'<i class="ti ti-chevron-right set-row-arrow"></i></div>'
+    +'</div></div>'
+
+    +'<div class="set-section">'
+    +'<div class="set-label">Danger Zone</div>'
+    +'<div class="set-card">'
+    +'<div class="set-row" onclick="openModal(\'clear-modal\')">'
+    +'<div class="set-row-icon" style="background:#ff3b30"><i class="ti ti-trash"></i></div>'
+    +'<div class="set-row-text"><div class="set-row-title">Clear All Notes</div><div class="set-row-sub">Permanently delete all notes</div></div>'
+    +'<i class="ti ti-chevron-right set-row-arrow"></i></div>'
+    +'</div></div>'
+
+    +'<div class="set-section">'
+    +'<div class="set-label">About</div>'
+    +'<div class="set-card">'
+    +'<div class="set-row" style="cursor:default">'
+    +'<div class="set-row-icon" style="background:#5b21b6"><i class="ti ti-notebook"></i></div>'
+    +'<div class="set-row-text"><div class="set-row-title">Journal</div><div class="set-row-sub">Version 1.0 · PWA</div></div>'
+    +'</div></div></div>';
+
+  document.getElementById("set-inner").innerHTML=html;
+}
+
+/* ── Export JSON ── */
+function doExportJSON(){
+  var data=JSON.stringify({version:1, exportedAt:new Date().toISOString(), notes:notes}, null, 2);
+  var blob=new Blob([data],{type:"application/json"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download="journal-backup-"+dateKey(new Date())+".json"; a.click();
+  URL.revokeObjectURL(url);
+  showToast("Exported "+notes.length+" notes");
+}
+
+/* ── Export TXT ── */
+function doExportTXT(){
+  var lines="";
+  for(var i=0;i<notes.length;i++){
+    var n=notes[i];
+    lines+="=== "+n.title+" ===\n";
+    lines+="Date: "+fmtDate(n.createdAt)+" | Tag: "+n.tag+"\n\n";
+    lines+=n.body+"\n\n";
+    lines+="--------------------\n\n";
+  }
+  var blob=new Blob([lines],{type:"text/plain"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download="journal-"+dateKey(new Date())+".txt"; a.click();
+  URL.revokeObjectURL(url);
+  showToast("Exported "+notes.length+" notes");
+}
+
+/* ── Import ── */
+function handleImportFile(e){
+  var file=e.target.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    document.getElementById("import-text").value=ev.target.result;
+  };
+  reader.readAsText(file);
+}
+function doImport(){
+  var raw=document.getElementById("import-text").value.trim();
+  if(!raw){showToast("Nothing to import");return;}
+  try{
+    var parsed=JSON.parse(raw);
+    var imported=parsed.notes||parsed;
+    if(!Array.isArray(imported)){showToast("Invalid format");return;}
+    var added=0;
+    var existingIds={};
+    for(var i=0;i<notes.length;i++) existingIds[notes[i].id]=true;
+    for(var i=0;i<imported.length;i++){
+      var n=imported[i];
+      if(!n.id||!n.createdAt) continue;
+      if(existingIds[n.id]) n.id=Date.now()+Math.random();
+      notes.unshift({id:n.id,title:n.title||"Untitled",body:n.body||"",tag:n.tag||"Personal",createdAt:n.createdAt});
+      added++;
+    }
+    saveToStorage();
+    closeModal("import-modal");
+    document.getElementById("import-text").value="";
+    renderNotes();
+    renderSettings();
+    showToast("Imported "+added+" notes");
+  }catch(e){showToast("Invalid JSON file");}
+}
+
+/* ── Clear all ── */
+function doClear(){
+  notes=[];
+  saveToStorage();
+  closeModal("clear-modal");
+  renderNotes();
+  renderSettings();
+  showToast("All notes deleted");
+}
+
+/* ── Keyboard ── */
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&curScreen==="s-editor") cancelEditor();
   if((e.metaKey||e.ctrlKey)&&e.key==="s"&&curScreen==="s-editor"){e.preventDefault();saveNote();}
 });
 
+/* ── Close modal on overlay tap ── */
+document.querySelectorAll(".modal-overlay").forEach(function(el){
+  el.addEventListener("click",function(e){
+    if(e.target===el) el.classList.remove("show");
+  });
+});
+
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}
 
+loadFromStorage();
 renderNotes();
 </script>
 </body>
